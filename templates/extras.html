@@ -1,0 +1,73 @@
+<style>.field label input,.field label select{display:block;width:100%}.nav-links{flex-wrap:wrap;flex:1;min-width:0;justify-content:center;gap:2px 12px;font-size:13px}.nav-links a[href="#how-it-works"],.nav-links a[href="#business-choice"]{display:none}.brand{flex-shrink:0}.nav-links a{white-space:nowrap}</style>
+<section id="money-plan"><div class="container"><div class="card">
+  <h2>Monthly money plan</h2>
+  <p class="notice">Starting numbers are examples, not market data. Replace them with local quotes.</p>
+  <form id="x-money" class="fields-grid">
+    <div class="field"><label>Selling price per sale (₹)<input name="price" type="number" min="0" value="100"></label></div>
+    <div class="field"><label>Cost of goods per sale (₹)<input name="unit" type="number" min="0" value="60"></label></div>
+    <div class="field"><label>Sales per month<input name="units" type="number" min="0" value="600"></label></div>
+    <div class="field"><label>Rent per month (₹)<input name="rent" type="number" min="0" value="2000"></label></div>
+    <div class="field"><label>Wages per month (₹)<input name="wages" type="number" min="0" value="8000"></label></div>
+    <div class="field"><label>Electricity and other (₹)<input name="other" type="number" min="0" value="1500"></label></div>
+    <div class="field"><label>Months of working capital<input name="months" type="number" min="0" max="12" value="3"></label></div>
+  </form>
+  <div class="kpi-grid" id="x-kpis" style="margin-top:14px"></div>
+  <h3>Expense breakdown</h3><div id="x-bars"></div>
+</div></div></section>
+
+<section id="nearby"><div class="container"><div class="card">
+  <h2>Businesses within 5–10 km</h2>
+  <p class="hint">Uses the village from your form. Data: © OpenStreetMap contributors. Village maps are often incomplete.</p>
+  <div class="fields-grid">
+    <div class="field"><label>Radius: <span id="x-km">5</span> km<input id="x-radius" type="range" min="5" max="10" value="5"></label></div>
+    <div class="field"><label>Latitude (optional)<input id="x-lat" type="number" step="any"></label></div>
+    <div class="field"><label>Longitude (optional)<input id="x-lon" type="number" step="any"></label></div>
+  </div>
+  <button type="button" class="btn btn-primary" id="x-search">Search area</button>
+  <button type="button" class="btn" id="x-locate">Use my location</button>
+  <p class="hint" id="x-location-status" role="status"></p>
+  <div id="x-nearby" aria-live="polite"></div>
+</div></div></section>
+
+<section id="eligibility"><div class="container"><div class="card">
+  <h2>Loan eligibility and how to apply</h2>
+  <p>Both loans in this app are NSFDC schemes. Your answers stay in this browser.</p>
+  <div class="fields-grid">
+    <div class="field"><label>Do you belong to a Scheduled Caste?<select id="x-sc"><option value="">Prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select></label></div>
+    <div class="field"><label>Yearly family income (₹)<input id="x-income" type="number" min="0"></label></div>
+  </div>
+  <p class="notice" id="x-elig" aria-live="polite"></p>
+  <h3>Documents</h3><ul><li>Caste certificate</li><li>Income proof</li><li>KYC documents</li><li>Anything else on the agency's checklist</li></ul>
+  <h3>Steps</h3><ol><li>NSFDC does not take applications directly.</li><li>Apply at your State Channelizing Agency or another Channelizing Agency.</li><li>Or apply online on PM-SURAJ.</li></ol>
+  <h3>Conditions</h3><p>Tenure includes the moratorium: 3 months for Micro Finance, 6 months for Term Loan (12 for plantation and construction). The agency decides approval.</p>
+  <p><a href="https://nsfdc.nic.in" target="_blank" rel="noopener">NSFDC</a> · <a href="https://pmsuraj.dosje.gov.in" target="_blank" rel="noopener">PM-SURAJ</a> · <a href="https://devmosje.negd.in/?p=15629" target="_blank" rel="noopener">Source (checked 23 Dec 2026)</a></p>
+</div></div></section>
+
+<section id="more-schemes"><div class="container"><div class="card">
+<h2>Other government schemes</h2>
+<p class="notice">Open to more than one community. Checked on 24 December 2026. Rules change, and the lender decides approval.</p>
+<div class="advice-grid">
+<div class="sub-card"><h3>PM MUDRA Yojana</h3><ul><li>Loans without collateral for non-farm small businesses, including allied farm work</li><li>Shishu: up to ₹50,000</li><li>Kishore: above ₹50,000 to ₹5 lakh</li><li>Tarun: above ₹5 lakh to ₹10 lakh</li><li>Tarun Plus: above ₹10 lakh to ₹20 lakh, after repaying a Tarun loan</li><li>Apply at a bank or other lender</li></ul><p><a href="https://www.jansamarth.in" target="_blank" rel="noopener">JanSamarth</a> · <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2069170" target="_blank" rel="noopener">Source</a></p></div>
+<div class="sub-card"><h3>PMEGP (new businesses only)</h3><ul><li>Project limit: ₹50 lakh manufacturing, ₹20 lakh service or business</li><li>Subsidy, general category: 25% rural, 15% urban</li><li>Subsidy, special categories (SC, ST, OBC, women, minorities and others): 35% rural, 25% urban</li><li>Your share: 10% general, 5% special</li><li>Class 8 pass needed above ₹10 lakh (manufacturing) or ₹5 lakh (service)</li></ul><p><a href="https://myscheme.gov.in/schemes/pmegp" target="_blank" rel="noopener">myScheme page</a></p></div>
+<div class="sub-card"><h3>PM Vishwakarma</h3><ul><li>For traditional artisans in 18 listed trades, such as tailor and barber</li><li>Age 18 or above</li><li>Loan up to ₹1 lakh for 18 months, then up to ₹2 lakh for 30 months</li><li>5% yearly interest, no collateral</li><li>Skill verification and basic training come first</li></ul><p><a href="https://pmvishwakarma.gov.in" target="_blank" rel="noopener">Official portal</a> · <a href="https://myscheme.gov.in/schemes/pmv" target="_blank" rel="noopener">myScheme page</a></p></div>
+</div></div></div></section>
+<button type="button" id="x-fab" aria-expanded="false" aria-controls="x-box">💬 Ask Saarthi</button>
+<div id="x-box" role="dialog" aria-label="RuralSaarthi chat" hidden>
+  <div id="x-head"><strong>RuralSaarthi chat</strong><button type="button" id="x-close" aria-label="Close chat">✕</button></div>
+  <div id="x-log" aria-live="polite"><p class="bot">Namaste! Ask me about your business idea, costs or loans. My answers are estimates.</p></div>
+  <form id="x-chat"><input id="x-q" maxlength="2000" aria-label="Your question" placeholder="Type your question"><button class="btn btn-primary">Send</button></form>
+</div>
+<style>
+#x-fab{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--primary);color:#fff;border:0;border-radius:999px;padding:14px 20px;font:inherit;font-weight:600;cursor:pointer}
+#x-box{position:fixed;right:16px;bottom:80px;z-index:60;width:min(370px,calc(100vw - 32px));height:min(520px,calc(100vh - 110px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--border-strong);border-radius:14px;box-shadow:var(--shadow-md);overflow:hidden}
+#x-box[hidden]{display:none}
+#x-head{display:flex;justify-content:space-between;align-items:center;background:var(--primary);color:#fff;padding:10px 14px}
+#x-head button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+#x-log{flex:1;overflow-y:auto;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+#x-log p{margin:0 0 10px;padding:8px 12px;border-radius:10px;font-size:14px}
+#x-log .bot{background:var(--surface-sage)}#x-log .me{background:var(--primary);color:#fff;margin-left:40px}
+#x-chat{display:flex;gap:8px;padding:10px;border-top:1px solid var(--border)}
+#x-q{flex:1;min-width:0;font:inherit;padding:10px;border:1px solid var(--border-strong);border-radius:8px}
+@media print { #x-fab,#x-box{display:none!important} }
+</style>
+<script src="/static/extras.js"></script>

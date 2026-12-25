@@ -1,0 +1,1909 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RuralSaarthi — Plan a Rural Business with Clear Estimates</title>
+    <style>
+      :root {
+        --bg: #faf8f3;
+        --surface: #ffffff;
+        --surface-sage: #eef4ef;
+        --surface-sage-2: #e3ede5;
+        --border: #d7e0d9;
+        --border-strong: #b8c7bc;
+        --text: #1a2420;
+        --text-muted: #4b5a52;
+        --primary: #1b4d3e;
+        --primary-hover: #143a2f;
+        --primary-light: #e6f0ec;
+        --accent: #b85d3b;
+        --accent-bg: #fdf2ee;
+        --accent-border: #ecc6b8;
+        --warn-text: #7a4b12;
+        --warn-bg: #fcf4e4;
+        --warn-border: #ebd19a;
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 18px;
+        --shadow-sm: 0 1px 3px rgba(26, 36, 32, 0.05);
+        --shadow-md: 0 6px 20px rgba(26, 36, 32, 0.06);
+        --focus-ring: 0 0 0 3px rgba(27, 77, 62, 0.25);
+        --max-w: 980px;
+        --font:
+          system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari",
+          "Noto Sans Gujarati", sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--primary);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      :focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+        border-radius: 6px;
+      }
+
+      .container {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Top Navigation */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(250, 248, 243, 0.94);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 68px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 19px;
+        color: var(--primary);
+        text-decoration: none;
+      }
+      .brand:hover {
+        text-decoration: none;
+      }
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: var(--primary);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .nav-links a {
+        color: var(--text-muted);
+        padding: 6px 2px;
+      }
+      .nav-links a:hover {
+        color: var(--primary);
+        text-decoration: none;
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .lang-select {
+        font: inherit;
+        font-size: 14px;
+        padding: 8px 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--text);
+        min-height: 40px;
+        cursor: pointer;
+      }
+      .menu-btn {
+        display: none;
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        width: 42px;
+        height: 42px;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--text);
+        font-size: 20px;
+      }
+
+      @media (max-width: 820px) {
+        .nav-links {
+          display: none;
+        }
+        .menu-btn {
+          display: inline-flex;
+        }
+        .nav-links.open {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          position: absolute;
+          top: 68px;
+          left: 0;
+          right: 0;
+          background: var(--surface);
+          border-bottom: 1px solid var(--border);
+          padding: 16px 20px;
+          gap: 4px;
+          box-shadow: var(--shadow-md);
+        }
+        .nav-links.open a {
+          padding: 12px 8px;
+          border-radius: var(--radius-sm);
+        }
+        .nav-links.open a:hover {
+          background: var(--surface-sage);
+        }
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font: inherit;
+        font-weight: 600;
+        font-size: 15px;
+        padding: 12px 22px;
+        border-radius: var(--radius-sm);
+        border: 1px solid transparent;
+        cursor: pointer;
+        min-height: 46px;
+        transition:
+          background 0.15s ease,
+          border-color 0.15s ease;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: var(--primary-hover);
+        text-decoration: none;
+      }
+      .btn-primary:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+      .btn-secondary {
+        background: var(--surface-sage);
+        color: var(--primary);
+        border-color: var(--border);
+      }
+      .btn-secondary:hover {
+        background: var(--surface-sage-2);
+        text-decoration: none;
+      }
+      .btn-outline {
+        background: var(--surface);
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+      .btn-outline:hover {
+        background: var(--surface-sage);
+        text-decoration: none;
+      }
+
+      /* Hero */
+      .hero {
+        padding: 36px 0 32px;
+        border-bottom: 1px solid var(--border);
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 36px;
+        align-items: center;
+      }
+      .hero-img-wrap {
+        max-width: 420px;
+        justify-self: end;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
+        background: var(--surface);
+      }
+      .hero-img-wrap img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      @media (max-width: 860px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--primary);
+        background: var(--surface-sage);
+        border: 1px solid var(--border);
+        padding: 5px 12px;
+        border-radius: 999px;
+        margin-bottom: 20px;
+      }
+      .hero h1 {
+        margin: 0 0 16px;
+        font-size: clamp(26px, 3vw, 36px);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        color: var(--text);
+      }
+      .hero p {
+        margin: 0 0 28px;
+        font-size: clamp(16px, 2vw, 19px);
+        color: var(--text-muted);
+        max-width: 600px;
+      }
+      .hero-ctas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      .trust-note {
+        margin-top: 20px;
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      /* Sections */
+      section {
+        padding: 32px 0;
+      }
+      .section-head {
+        margin-bottom: 24px;
+        max-width: 680px;
+      }
+      .section-head h2 {
+        margin: 0 0 8px;
+        font-size: clamp(22px, 3vw, 28px);
+        color: var(--text);
+        letter-spacing: -0.01em;
+      }
+      .section-head p {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 15px;
+      }
+
+      /* Cards & Surface */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 18px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* How it works */
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      .step-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 20px;
+      }
+      .step-num {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--primary-light);
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 14px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 12px;
+      }
+      .step-card h3 {
+        margin: 0 0 6px;
+        font-size: 16px;
+      }
+      .step-card p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+
+      /* Business choice cards */
+      .biz-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+        gap: 12px;
+      }
+      .biz-card {
+        text-align: left;
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 16px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        position: relative;
+        font: inherit;
+        color: var(--text);
+        transition:
+          border-color 0.15s ease,
+          background 0.15s ease;
+      }
+      .biz-card:hover {
+        border-color: var(--primary);
+        background: var(--surface-sage);
+      }
+      .biz-card[aria-pressed="true"] {
+        border-color: var(--primary);
+        background: var(--surface-sage);
+        box-shadow: 0 0 0 1px var(--primary);
+      }
+      .biz-icon {
+        font-size: 22px;
+        line-height: 1;
+      }
+      .biz-name {
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .biz-desc {
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.4;
+      }
+      .biz-check {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--primary);
+        background: #fff;
+        border: 1px solid var(--primary);
+        border-radius: 999px;
+        padding: 2px 7px;
+        display: none;
+      }
+      .biz-card[aria-pressed="true"] .biz-check {
+        display: inline-block;
+      }
+
+      /* Assessment form */
+      .form-group-block {
+        padding: 20px 0;
+        border-top: 1px solid var(--border);
+      }
+      .form-group-block:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .group-title {
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--primary);
+        margin: 0 0 14px;
+      }
+      .fields-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .field label {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .field input,
+      .field select,
+      .field textarea {
+        font: inherit;
+        font-size: 15px;
+        padding: 10px 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--text);
+        min-height: 44px;
+      }
+      .field input.invalid,
+      .field select.invalid {
+        border-color: var(--accent);
+        background: var(--accent-bg);
+      }
+      .hint {
+        font-size: 12.5px;
+        color: var(--text-muted);
+      }
+      .field-err {
+        font-size: 12.5px;
+        color: var(--accent);
+        font-weight: 600;
+        min-height: 16px;
+      }
+      .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        margin-top: 18px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+      }
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--surface-sage);
+        color: var(--primary);
+        border: 1px solid var(--border);
+      }
+      .status-pill.demo {
+        background: var(--warn-bg);
+        color: var(--warn-text);
+        border-color: var(--warn-border);
+      }
+
+      /* Notices & Badges */
+      .notice {
+        padding: 14px 16px;
+        border-radius: var(--radius-md);
+        font-size: 14px;
+        margin: 14px 0;
+        border: 1px solid var(--warn-border);
+        background: var(--warn-bg);
+        color: var(--warn-text);
+      }
+      .notice.info {
+        border-color: var(--border);
+        background: var(--surface-sage);
+        color: var(--text);
+      }
+      .badge {
+        display: inline-block;
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 3px 8px;
+        border-radius: 6px;
+        vertical-align: middle;
+        margin-left: 6px;
+      }
+      .badge-verified {
+        background: var(--primary-light);
+        color: var(--primary);
+      }
+      .badge-sample {
+        background: var(--warn-bg);
+        color: var(--warn-text);
+        border: 1px solid var(--warn-border);
+      }
+      .badge-ai {
+        background: var(--accent-bg);
+        color: var(--accent);
+        border: 1px solid var(--accent-border);
+      }
+
+      /* Results */
+      #results-wrap {
+        display: none;
+      }
+      .results-meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .kpi {
+        background: var(--surface-sage);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 16px;
+      }
+      .kpi.highlight {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+      }
+      .kpi-label {
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+      }
+      .kpi.highlight .kpi-label {
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .kpi-value {
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .kpi-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .kpi.highlight .kpi-sub {
+        color: rgba(255, 255, 255, 0.82);
+      }
+
+      details.explain {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 12px 16px;
+        margin-top: 14px;
+      }
+      details.explain summary {
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--primary);
+      }
+      details.explain p,
+      details.explain ul {
+        font-size: 13.5px;
+        color: var(--text-muted);
+        margin: 8px 0 0;
+      }
+
+      /* Table */
+      .table-cue {
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin: 14px 0 6px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 580px;
+        font-size: 14px;
+      }
+      th,
+      td {
+        padding: 10px 12px;
+        text-align: right;
+        border-bottom: 1px solid var(--border);
+      }
+      th:first-child,
+      td:first-child,
+      th:nth-child(2),
+      td:nth-child(2) {
+        text-align: left;
+      }
+      thead th {
+        background: var(--surface-sage);
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 13px;
+      }
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
+      tbody tr.mor-row {
+        background: var(--bg);
+      }
+
+      /* Gemini Section */
+      .gemini-card {
+        background: var(--surface);
+        border: 1.5px solid var(--accent-border);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        margin-top: 24px;
+      }
+      .gemini-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .score-box {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .score-num {
+        font-size: 40px;
+        font-weight: 800;
+        color: var(--primary);
+        line-height: 1;
+      }
+      .advice-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 14px;
+        margin-top: 16px;
+      }
+      .sub-card {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 16px;
+      }
+      .sub-card h3 {
+        margin: 0 0 8px;
+        font-size: 15px;
+        color: var(--primary);
+      }
+      .sub-card ul {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 14px;
+        color: var(--text);
+      }
+      .sub-card li {
+        margin-bottom: 5px;
+      }
+      .swot-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      @media (max-width: 600px) {
+        .swot-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 32px 0 48px;
+        margin-top: 32px;
+        font-size: 13.5px;
+        color: var(--text-muted);
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+      }
+      .footer-title {
+        font-weight: 700;
+        color: var(--text);
+        margin: 0 0 6px;
+        font-size: 14px;
+      }
+
+      @media print {
+        .topbar,
+        .hero-ctas,
+        #assessment,
+        #how-it-works,
+        #business-choice,
+        .print-hide {
+          display: none !important;
+        }
+        body {
+          background: #fff;
+        }
+        .card,
+        .gemini-card {
+          box-shadow: none;
+          break-inside: avoid;
+        }
+        #results-wrap {
+          display: block !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">RS</span>
+          <span>RuralSaarthi</span>
+        </a>
+        <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+          <a href="#how-it-works" data-i="nav_how">How it works</a>
+          <a href="#business-choice" data-i="nav_biz">Business ideas</a>
+          <a href="#financing-anchor" data-i="nav_calc">Scheme calculator</a>
+          <a href="#gemini-anchor" data-i="nav_adv">AI suggestions</a>
+          <a href="#money-plan">Money plan</a><a href="#nearby">Nearby</a><a href="#eligibility">Eligibility</a><a href="#more-schemes">Schemes</a><a href="#ask" id="x-open-nav">Chat</a>
+<a href="#assessment" data-i="nav_start">Start assessment</a>
+        </nav>
+        <div class="nav-actions">
+          <select id="lang" class="lang-select" aria-label="Language selector">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="mr">मराठी</option>
+            <option value="gu">ગુજરાતી</option>
+          </select>
+          <button
+            class="menu-btn"
+            id="menu-btn"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+            type="button"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="eyebrow" data-i="hero_eyebrow">
+                Clear estimates. Visible assumptions.
+              </div>
+              <h1 data-i="hero_title">
+                Plan a rural business idea with clear numbers.
+              </h1>
+              <p data-i="hero_sub">
+                Choose a business, enter a few basic details, review an
+                estimated loan schedule, and get practical suggestions powered
+                by Gemini.
+              </p>
+              <div class="hero-ctas">
+                <a class="btn btn-primary" href="#assessment" data-i="cta_start"
+                  >Start your assessment</a
+                >
+                <a class="btn btn-outline" href="#how-it-works" data-i="cta_how"
+                  >How it works</a
+                >
+              </div>
+            </div>
+            <div class="hero-img-wrap">
+              <img
+                src="/static/hero.png"
+                alt="Rural entrepreneurs planning a small business together"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section id="how-it-works">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i="how_title">How it works</h2>
+            <p data-i="how_sub">
+              Four simple steps from idea to an understandable plan.
+            </p>
+          </div>
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <h3 data-i="step1_t">Choose a business</h3>
+              <p data-i="step1_d">
+                Pick a rural business category from the cards below.
+              </p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <h3 data-i="step2_t">Enter a few details</h3>
+              <p data-i="step2_d">
+                Add your village location, optional idea, and available margin
+                money.
+              </p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <h3 data-i="step3_t">Review the estimate</h3>
+              <p data-i="step3_d">
+                See project cost, loan scheme, quarterly instalment, and
+                assumptions.
+              </p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">4</div>
+              <h3 data-i="step4_t">Ask Gemini for advice</h3>
+              <p data-i="step4_d">
+                Read plain-language feedback and a 30–60–90 day action plan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Business choice -->
+      <section id="business-choice">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i="biz_title">1. Choose a business</h2>
+            <p data-i="biz_sub">
+              Select the category closest to your plan. Each business has its
+              own context and suggestions.
+            </p>
+          </div>
+          <div
+            class="biz-grid"
+            id="biz-grid"
+            role="group"
+            aria-label="Business categories"
+          ></div>
+        </div>
+      </section>
+
+      <!-- Assessment form -->
+      <section id="assessment">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i="form_title">2. Enter your details</h2>
+            <p data-i="form_sub">
+              Keep it simple. You can adjust any figure later and recalculate
+              right away.
+            </p>
+          </div>
+          <div class="card">
+            <form id="assess-form" novalidate>
+              <div class="form-group-block">
+                <h3 class="group-title" data-i="grp_loc">Location</h3>
+                <div class="fields-grid">
+                  <div class="field">
+                    <label for="village" data-i="lbl_village">Village *</label>
+                    <input
+                      id="village"
+                      type="text"
+                      placeholder="e.g. Sample Village"
+                      required
+                    />
+                    <span class="field-err" id="err-village"></span>
+                  </div>
+                  <div class="field">
+                    <label for="block" data-i="lbl_block">Block / Taluka</label>
+                    <input
+                      id="block"
+                      type="text"
+                      placeholder="e.g. Sample Taluka"
+                    />
+                    <span class="hint" data-i="hint_opt">Optional</span>
+                  </div>
+                  <div class="field">
+                    <label for="district" data-i="lbl_district"
+                      >District *</label
+                    >
+                    <input
+                      id="district"
+                      type="text"
+                      placeholder="e.g. Vadodara"
+                      required
+                    />
+                    <span class="field-err" id="err-district"></span>
+                  </div>
+                  <div class="field">
+                    <label for="state" data-i="lbl_state">State *</label>
+                    <input
+                      id="state"
+                      type="text"
+                      placeholder="e.g. Gujarat"
+                      required
+                    />
+                    <span class="field-err" id="err-state"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group-block">
+                <h3 class="group-title" data-i="grp_biz">Business details</h3>
+                <div class="fields-grid">
+                  <div class="field">
+                    <label for="category" data-i="lbl_category"
+                      >Selected business *</label
+                    >
+                    <select id="category"></select>
+                    <span class="hint" id="biz-hint"></span>
+                  </div>
+                  <div class="field">
+                    <label for="idea" data-i="lbl_idea"
+                      >Your business idea (optional)</label
+                    >
+                    <input
+                      id="idea"
+                      type="text"
+                      placeholder="e.g. Milk collection and direct delivery"
+                    />
+                    <span class="hint" data-i="hint_idea"
+                      >Short note to help tailor Gemini suggestions.</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group-block">
+                <h3 class="group-title" data-i="grp_fin">Financing input</h3>
+                <div class="fields-grid">
+                  <div class="field">
+                    <label for="margin" data-i="lbl_margin"
+                      >Your available margin money (₹) *</label
+                    >
+                    <input
+                      id="margin"
+                      type="number"
+                      min="1000"
+                      step="500"
+                      placeholder="e.g. 100000"
+                      required
+                    />
+                    <span class="hint" data-i="hint_margin"
+                      >Assumed 10% own contribution. Minimum ₹1,000.</span
+                    >
+                    <span class="field-err" id="err-margin"></span>
+                  </div>
+                  <div class="field">
+                    <label for="mor-mode" data-i="lbl_mor_mode"
+                      >Interest during moratorium</label
+                    >
+                    <select id="mor-mode">
+                      <option value="paid" data-i="mor_paid">
+                        Paid quarterly during moratorium
+                      </option>
+                      <option value="capitalized" data-i="mor_cap">
+                        Added to principal (if permitted)
+                      </option>
+                    </select>
+                    <span class="hint" data-i="hint_mor"
+                      >Moratorium = initial period with no principal
+                      payment.</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  id="btn-submit"
+                  data-i="btn_calc"
+                >
+                  Calculate my estimate
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  id="btn-demo"
+                  data-i="btn_demo"
+                >
+                  Fill sample data
+                </button>
+              </div>
+              <div
+                id="form-error"
+                role="alert"
+                style="
+                  color: var(--accent);
+                  font-size: 14px;
+                  font-weight: 600;
+                  margin-top: 10px;
+                "
+              ></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results & Financing -->
+      <section id="results-wrap" aria-live="polite">
+        <div class="container">
+          <div id="financing-anchor"></div>
+          <div class="card">
+            <div class="results-meta">
+              <div>
+                <h2 style="margin: 0" data-i="res_title">
+                  3. Financing &amp; repayment estimate
+                </h2>
+                <div
+                  id="res-context"
+                  style="
+                    font-size: 14px;
+                    color: var(--text-muted);
+                    margin-top: 4px;
+                  "
+                ></div>
+              </div>
+              <button
+                type="button"
+                class="btn btn-outline print-hide"
+                onclick="window.print()"
+                data-i="btn_print"
+              >
+                Print / Save PDF
+              </button>
+            </div>
+
+            <div id="notice-box"></div>
+            <div class="kpi-grid" id="kpi-grid"></div>
+
+            <details class="explain">
+              <summary data-i="how_calc_t">How this was calculated</summary>
+              <div id="calc-explanation"></div>
+            </details>
+
+            <p class="table-cue" data-i="tbl_cue">
+              Indicative quarterly repayment schedule (scroll horizontally on
+              small screens if needed):
+            </p>
+            <div class="table-wrap">
+              <table aria-label="Indicative quarterly repayment schedule">
+                <thead>
+                  <tr>
+                    <th data-i="th_q">Quarter</th>
+                    <th data-i="th_phase">Phase</th>
+                    <th data-i="th_pr">Principal (₹)</th>
+                    <th data-i="th_int">Interest (₹)</th>
+                    <th data-i="th_pay">Total payment (₹)</th>
+                    <th data-i="th_bal">Remaining balance (₹)</th>
+                  </tr>
+                </thead>
+                <tbody id="schedule-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Gemini advice -->
+          <div id="gemini-anchor"></div>
+          <div class="gemini-card">
+            <div class="gemini-head">
+              <div>
+                <h2 style="margin: 0">
+                  <span data-i="gem_title">4. Gemini suggestions</span>
+                  <span class="badge badge-ai" id="gem-source-badge"
+                    >AI suggestions</span
+                  >
+                </h2>
+              </div>
+              <button
+                type="button"
+                class="btn btn-secondary print-hide"
+                id="btn-refresh-ai"
+                data-i="btn_ai"
+              >
+                Explain my result / Suggest improvements
+              </button>
+            </div>
+            <div id="gem-body"></div>
+          </div>
+        </div>
+      </section>
+{% include "extras.html" %}
+</main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <p class="footer-title" data-i="ft_sources">
+              Sources &amp; assumptions
+            </p>
+            <p data-i="ft_sources_d">
+              Loan calculations use deterministic Python rules (Micro Finance up
+              to ₹1.4L project cost at 6.5% p.a., 3 yrs; Term Loan up to ₹50L at
+              8% p.a., 7 yrs). No live local price or market database is
+              connected in this prototype.
+            </p>
+          </div>
+          <div>
+            <p class="footer-title" data-i="ft_disc">Important disclaimer</p>
+            <p data-i="ft_disc_d">
+              All results are indicative estimates for planning and
+              demonstration only. Verify local demand, supplier prices,
+              subsidies, and official scheme eligibility before taking financial
+              commitments.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const CATEGORIES = [
+        {
+          id: "Dairy farming",
+          icon: "🥛",
+          hint: "e.g. milk collection, 2–4 cattle, fodder",
+          desc: "Milk production, collection or dairy supply.",
+        },
+        {
+          id: "Kirana/general store",
+          icon: "🏪",
+          hint: "e.g. daily groceries, household essentials",
+          desc: "Everyday essentials and retail village shop.",
+        },
+        {
+          id: "Poultry farming",
+          icon: "🐔",
+          hint: "e.g. broiler or layer birds, local egg supply",
+          desc: "Small-scale egg or meat poultry unit.",
+        },
+        {
+          id: "Agriculture equipment rental",
+          icon: "🚜",
+          hint: "e.g. sprayer, tiller, tractor implements",
+          desc: "Renting tools or machines to nearby farms.",
+        },
+        {
+          id: "Food processing",
+          icon: "🫙",
+          hint: "e.g. pickles, spices, papad, snacks",
+          desc: "Packaged local foods and value addition.",
+        },
+        {
+          id: "Tailoring",
+          icon: "🧵",
+          hint: "e.g. stitching unit, blouse/uniform orders",
+          desc: "Garment stitching, repairs and alterations.",
+        },
+        {
+          id: "Mobile repair shop",
+          icon: "📱",
+          hint: "e.g. screen repair, accessories, recharge",
+          desc: "Phone servicing, parts and accessories.",
+        },
+        {
+          id: "Flour mill",
+          icon: "🌾",
+          hint: "e.g. atta chakki, grain grinding service",
+          desc: "Grinding wheat, millet and local grains.",
+        },
+        {
+          id: "Vegetable and fruit business",
+          icon: "🥬",
+          hint: "e.g. fresh produce stall, morning cart",
+          desc: "Local fresh produce buying and selling.",
+        },
+        {
+          id: "Handicrafts",
+          icon: "🧺",
+          hint: "e.g. baskets, pottery, handmade decor",
+          desc: "Artisan goods made locally for sale.",
+        },
+        { id: "Beauty salon", icon: "💇", hint: "e.g. haircut, bridal services", desc: "Hair and beauty services." },
+      { id: "Carpentry", icon: "🪚", hint: "e.g. furniture, doors, repairs", desc: "Wood work and repairs." },
+      { id: "Welding and fabrication", icon: "🔧", hint: "e.g. gates, grills, farm tool repair", desc: "Metal work for homes and farms." },
+      { id: "Bakery", icon: "🍞", hint: "e.g. bread, biscuits, toast", desc: "Fresh baked food for nearby villages." },
+      {
+          id: "Other",
+          icon: "💡",
+          hint: "Describe your rural business idea",
+          desc: "Any other small local service or trade.",
+        },
+      ];
+
+      const T = {
+        nav_how: [
+          "How it works",
+          "यह कैसे काम करता है",
+          "हे कसे कार्य करते",
+          "તે કેવી રીતે કામ કરે છે",
+        ],
+        nav_biz: [
+          "Business ideas",
+          "व्यवसाय विचार",
+          "व्यवसाय कल्पना",
+          "વ્યવસાય વિચારો",
+        ],
+        nav_calc: [
+          "Scheme calculator",
+          "योजना कैलकुलेटर",
+          "योजना कॅल्क्युलेटर",
+          "યોજના કેલ્ક્યુલેટર",
+        ],
+        nav_adv: ["AI suggestions", "AI सुझाव", "AI सूचना", "AI સૂચનો"],
+        nav_start: [
+          "Start assessment",
+          "आकलन शुरू करें",
+          "मूल्यांकन सुरू करा",
+          "મૂલ્યાંકન શરૂ કરો",
+        ],
+        hero_eyebrow: [
+          "Clear estimates. Visible assumptions.",
+          "स्पष्ट अनुमान। पारदर्शी मान्यताएँ।",
+          "स्पष्ट अंदाज. पारदर्शक गृहीतके.",
+          "સ્પષ્ટ અંદાજો. પારદર્શક ધારણાઓ.",
+        ],
+        hero_title: [
+          "Plan a rural business idea with clear numbers.",
+          "स्पष्ट आँकड़ों के साथ ग्रामीण व्यवसाय की योजना बनाएँ।",
+          "स्पष्ट आकडेवारीसह ग्रामीण व्यवसायाचे नियोजन करा.",
+          "સ્પષ્ટ આંકડા સાથે ગ્રામીણ વ્યવસાયની યોજના બનાવો.",
+        ],
+        hero_sub: [
+          "Choose a business, enter a few basic details, review an indicative loan schedule, and get practical suggestions powered by Gemini.",
+          "एक व्यवसाय चुनें, कुछ सामान्य जानकारी भरें, अनुमानित लोन योजना देखें और Gemini से व्यावहारिक सुझाव पाएँ।",
+          "व्यवसाय निवडा, थोडी माहिती भरा, अंदाजित कर्ज आराखडा पहा आणि Gemini कडून उपयुक्त सूचना मिळवा.",
+          "વ્યવસાય પસંદ કરો, થોડી વિગતો ભરો, અંદાજિત લોન યોજના જુઓ અને Gemini પાસેથી વ્યવહારુ સૂચનો મેળવો.",
+        ],
+        cta_start: [
+          "Start your assessment",
+          "आकलन शुरू करें",
+          "मूल्यांकन सुरू करा",
+          "મૂલ્યાંકન શરૂ કરો",
+        ],
+        cta_how: [
+          "How it works",
+          "यह कैसे काम करता है",
+          "हे कसे कार्य करते",
+          "તે કેવી રીતે કામ કરે છે",
+        ],
+        hero_note: [
+          "Financial figures use deterministic rules. AI suggestions are clearly separated from calculations.",
+          "वित्तीय आँकड़े नियमों पर आधारित हैं। AI सुझाव गणनाओं से अलग दिखाए गए हैं।",
+          "आर्थिक आकडे नियमांवर आधारित आहेत. AI सूचना गणनेपासून वेगळ्या दाखवल्या आहेत.",
+          "નાણાકીય આંકડા નિયમો પર આધારિત છે. AI સૂચનો ગણતરીથી અલગ બતાવવામાં આવ્યા છે.",
+        ],
+        how_title: [
+          "How it works",
+          "यह कैसे काम करता है",
+          "हे कसे कार्य करते",
+          "તે કેવી રીતે કામ કરે છે",
+        ],
+        how_sub: [
+          "Four simple steps from idea to an understandable plan.",
+          "विचार से सरल योजना तक चार आसान चरण।",
+          "कल्पनेपासून सोप्या आराखड्यापर्यंत चार सोप्या पायऱ्या.",
+          "વિચારથી સરળ યોજના સુધીના ચાર સરળ પગલાં.",
+        ],
+        step1_t: [
+          "Choose a business",
+          "व्यवसाय चुनें",
+          "व्यवसाय निवडा",
+          "વ્યવસાય પસંદ કરો",
+        ],
+        step1_d: [
+          "Pick a rural business category from the cards below.",
+          "नीचे दिए गए कार्ड्स में से अपना व्यवसाय चुनें।",
+          "खालील कार्डमधून व्यवसायाचा प्रकार निवडा.",
+          "નીચેના કાર્ડ્સમાંથી વ્યવસાય પસંદ કરો.",
+        ],
+        step2_t: [
+          "Enter a few details",
+          "कुछ जानकारी भरें",
+          "थोडी माहिती भरा",
+          "થોડી વિગતો ભરો",
+        ],
+        step2_d: [
+          "Add your village location, optional idea, and available margin money.",
+          "गाँव का नाम, वैकल्पिक विचार और उपलब्ध मार्जिन राशि भरें।",
+          "गावाचे नाव, ऐच्छिक कल्पना आणि उपलब्ध मार्जिन रक्कम भरा.",
+          "ગામનું નામ, વૈકલ્પિક વિચાર અને ઉપલબ્ધ માર્જિન રકમ ભરો.",
+        ],
+        step3_t: [
+          "Review the estimate",
+          "अनुमान देखें",
+          "अंदाज तपासा",
+          "અંદાજ જુઓ",
+        ],
+        step3_d: [
+          "See project cost, loan scheme, quarterly instalment, and assumptions.",
+          "प्रोजेक्ट लागत, लोन योजना, तिमाही किस्त और मान्यताएँ देखें।",
+          "प्रकल्प खर्च, कर्ज योजना, तिमाही हप्ता आणि गृहीतके पहा.",
+          "પ્રોજેક્ટ ખર્ચ, લોન યોજના, ત્રિમાસિક હપ્તો અને ધારણાઓ જુઓ.",
+        ],
+        step4_t: [
+          "Ask Gemini for advice",
+          "Gemini से सुझाव लें",
+          "Gemini कडून सल्ला घ्या",
+          "Gemini પાસેથી સલાહ લો",
+        ],
+        step4_d: [
+          "Read plain-language feedback and a 30–60–90 day action plan.",
+          "सरल भाषा में सुझाव और 30–60–90 दिन की कार्य योजना पढ़ें।",
+          "सोप्या भाषेत सल्ला आणि 30–60–90 दिवसांचा कृती आराखडा वाचा.",
+          "સરળ ભાષામાં સૂચનો અને 30–60–90 દિવસની કાર્ય યોજના વાંચો.",
+        ],
+        biz_title: [
+          "1. Choose a business",
+          "1. व्यवसाय चुनें",
+          "1. व्यवसाय निवडा",
+          "1. વ્યવસાય પસંદ કરો",
+        ],
+        biz_sub: [
+          "Select the category closest to your plan. Each business has its own context and suggestions.",
+          "अपनी योजना के अनुसार श्रेणी चुनें। हर व्यवसाय के लिए अलग सुझाव मिलते हैं।",
+          "तुमच्या योजनेशी जुळणारा व्यवसाय निवडा.",
+          "તમારી યોજનાને અનુરૂપ વ્યવસાય પસંદ કરો.",
+        ],
+        form_title: [
+          "2. Enter your details",
+          "2. अपनी जानकारी भरें",
+          "2. तुमची माहिती भरा",
+          "2. તમારી વિગતો ભરો",
+        ],
+        form_sub: [
+          "Keep it simple. You can adjust any figure later and recalculate right away.",
+          "सरल रखें। आप कभी भी आँकड़े बदलकर दोबारा गणना कर सकते हैं।",
+          "सोपे ठेवा. तुम्ही कधीही माहिती बदलून पुन्हा मोजणी करू शकता.",
+          "સરળ રાખો. તમે ગમે ત્યારે આંકડા બદલીને ફરીથી ગણતરી કરી શકો છો.",
+        ],
+        grp_loc: ["Location", "स्थान", "ठिकाण", "સ્થળ"],
+        grp_biz: [
+          "Business details",
+          "व्यवसाय का विवरण",
+          "व्यवसायाचा तपशील",
+          "વ્યવસાયની વિગતો",
+        ],
+        grp_fin: [
+          "Financing input (scheme calculator)",
+          "लोन इनपुट (योजना कैलकुलेटर)",
+          "कर्ज माहिती (योजना कॅल्क्युलेटर)",
+          "લોન માહિતી (યોજના કેલ્ક્યુલેટર)",
+        ],
+        lbl_village: ["Village *", "गाँव *", "गाव *", "ગામ *"],
+        lbl_block: ["Block / Taluka", "ब्लॉक / तहसील", "तालुका", "તાલુકો"],
+        lbl_district: ["District *", "जिला *", "जिल्हा *", "જિલ્લો *"],
+        lbl_state: ["State *", "राज्य *", "राज्य *", "રાજ્ય *"],
+        lbl_category: [
+          "Selected business *",
+          "चुना गया व्यवसाय *",
+          "निवडलेला व्यवसाय *",
+          "પસંદ કરેલ વ્યવસાય *",
+        ],
+        lbl_idea: [
+          "Your business idea (optional)",
+          "आपका बिज़नेस आइडिया (वैकल्पिक)",
+          "तुमची व्यवसाय कल्पना (ऐच्छिक)",
+          "તમારો બિઝનેસ આઇડિયા (વૈકલ્પિક)",
+        ],
+        lbl_margin: [
+          "Your available margin money (₹) *",
+          "उपलब्ध मार्जिन राशि (₹) *",
+          "उपलब्ध मार्जिन रक्कम (₹) *",
+          "ઉપલબ્ધ માર્જિન રકમ (₹) *",
+        ],
+        lbl_mor_mode: [
+          "Interest during moratorium",
+          "मोराटोरियम के दौरान ब्याज",
+          "मोरॅटोरियम कालावधीतील व्याज",
+          "મોરેટોરિયમ દરમિયાન વ્યાજ",
+        ],
+        mor_paid: [
+          "Paid quarterly during moratorium",
+          "मोराटोरियम में तिमाही भुगतान",
+          "मोरॅटोरियममध्ये तिमाही भरणा",
+          "મોરેટોરિયમમાં ત્રિમાસિક ચુકવણી",
+        ],
+        mor_cap: [
+          "Added to principal (if permitted)",
+          "मूलधन में जोड़ा जाए (यदि अनुमति हो)",
+          "मुद्दलात मिळवले जाईल (मंजुरी असल्यास)",
+          "મુદ્દલમાં ઉમેરાય (જો મંજૂરી હોય)",
+        ],
+        hint_opt: ["Optional", "वैकल्पिक", "ऐच्छिक", "વૈકલ્પિક"],
+        hint_idea: [
+          "Short note to help tailor Gemini suggestions.",
+          "Gemini सुझावों को बेहतर बनाने के लिए संक्षिप्त नोट।",
+          "Gemini सूचनांसाठी थोडक्यात माहिती.",
+          "Gemini સૂચનો માટે ટૂંકી નોંધ.",
+        ],
+        hint_margin: [
+          "Assumed 10% own contribution. Minimum ₹1,000.",
+          "10% अपना योगदान माना गया है। न्यूनतम ₹1,000।",
+          "10% स्वतःचे योगदान गृहीत. किमान ₹1,000.",
+          "10% પોતાનો હિસ્સો ધારેલ છે. ન્યૂનતમ ₹1,000.",
+        ],
+        hint_mor: [
+          "Moratorium = initial period with no principal payment.",
+          "मोराटोरियम = शुरुआती अवधि जिसमें मूलधन नहीं देना होता।",
+          "मोरॅटोरियम = सुरुवातीचा कालावधी जेव्हा मुद्दल भरावे लागत नाही.",
+          "મોરેટોરિયમ = શરૂઆતનો સમયગાળો જેમાં મુદ્દલ ભરવાનું હોતું નથી.",
+        ],
+        btn_calc: [
+          "Calculate my estimate",
+          "मेरा अनुमान निकालें",
+          "माझा अंदाज काढा",
+          "મારો અંદાજ કાઢો",
+        ],
+        btn_demo: [
+          "Fill sample data",
+          "सैंपल डेटा भरें",
+          "नमुना डेटा भरा",
+          "નમૂના ડેટા ભરો",
+        ],
+        btn_print: [
+          "Print / Save PDF",
+          "प्रिंट / PDF सहेजें",
+          "प्रिंट / PDF जतन करा",
+          "પ્રિન્ટ / PDF સાચવો",
+        ],
+        btn_ai: [
+          "Explain my result / Suggest improvements",
+          "परिणाम समझाएँ / सुधार सुझाएँ",
+          "निकाल समजावा / सुधारणा सुचवा",
+          "પરિણામ સમજાવો / સુધારા સૂચવો",
+        ],
+        res_title: [
+          "3. Financing & repayment estimate",
+          "3. लोन और भुगतान अनुमान",
+          "3. कर्ज आणि परतफेड अंदाज",
+          "3. લોન અને ચુકવણી અંદાજ",
+        ],
+        how_calc_t: [
+          "How this was calculated",
+          "यह गणना कैसे हुई",
+          "ही गणना कशी झाली",
+          "આ ગણતરી કેવી રીતે થઈ",
+        ],
+        tbl_cue: [
+          "Indicative quarterly repayment schedule (scroll horizontally on small screens if needed):",
+          "अनुमानित तिमाही भुगतान तालिका (छोटी स्क्रीन पर दाएँ-बाएँ स्क्रॉल करें):",
+          "अंदाजित तिमाही परतफेड तक्ता (लहान स्क्रीनवर आडवे स्क्रोल करा):",
+          "અંદાજિત ત્રિમાસિક ચુકવણી કોષ્ટક (નાની સ્ક્રીન પર આડું સ્ક્રોલ કરો):",
+        ],
+        th_q: ["Quarter", "तिमाही", "तिमाही", "ત્રિમાસિક"],
+        th_phase: ["Phase", "चरण", "टप्पा", "તબક્કો"],
+        th_pr: ["Principal (₹)", "मूलधन (₹)", "मुद्दल (₹)", "મુદ્દલ (₹)"],
+        th_int: ["Interest (₹)", "ब्याज (₹)", "व्याज (₹)", "વ્યાજ (₹)"],
+        th_pay: [
+          "Total payment (₹)",
+          "कुल भुगतान (₹)",
+          "एकूण भरणा (₹)",
+          "કુલ ચુકવણી (₹)",
+        ],
+        th_bal: [
+          "Remaining balance (₹)",
+          "शेष राशि (₹)",
+          "शिल्लक रक्कम (₹)",
+          "બાકી રકમ (₹)",
+        ],
+        fin_disc: [
+          "This is an illustrative estimate based on prototype rules. It is not bank approval or an official scheme sanction. Confirm exact terms, fees, and eligibility with the lending agency.",
+          "यह प्रोटोटाइप नियमों पर आधारित एक उदाहरण है। यह बैंक मंज़ूरी नहीं है। सटीक शर्तें ऋण एजेंसी से पक्का करें।",
+          "हा नियमांवर आधारित उदाहरणादाखल अंदाज आहे. ही बँक मंजुरी नाही. अचूक अटी कर्ज संस्थेकडून तपासा.",
+          "આ નિયમો પર આધારિત ઉદાહરણ છે. આ બેંક મંજૂરી નથી. ચોક્કસ શરતો લોન એજન્સી પાસે ચકાસો.",
+        ],
+        gem_title: [
+          "4. Gemini suggestions",
+          "4. Gemini सुझाव",
+          "4. Gemini सूचना",
+          "4. Gemini સૂચનો",
+        ],
+        gem_sub: [
+          "Separate from the loan calculation above. Qualitative ideas only—not verified local market research.",
+          "यह ऊपर दी गई लोन गणना से अलग है। केवल सामान्य सुझाव हैं—सत्यापित स्थानीय डेटा नहीं।",
+          "हे वरील कर्ज गणनेपासून वेगळे आहे. केवळ सामान्य सूचना आहेत—पडताळलेला बाजार डेटा नाही.",
+          "આ ઉપરની લોન ગણતરીથી અલગ છે. ફક્ત સામાન્ય સૂચનો છે—ચકાસાયેલ સ્થાનિક ડેટા નથી.",
+        ],
+        ft_sources: [
+          "Sources & assumptions",
+          "स्रोत और मान्यताएँ",
+          "स्रोत आणि गृहीतके",
+          "સ્ત્રોત અને ધારણાઓ",
+        ],
+        ft_sources_d: [
+          "Loan calculations use deterministic Python rules (Micro Finance up to ₹1.4L project cost at 6.5% p.a., 3 yrs; Term Loan up to ₹50L at 8% p.a., 7 yrs). No live local price or market database is connected in this prototype.",
+          "लोन गणना Python नियमों का उपयोग करती है। इस प्रोटोटाइप में कोई लाइव स्थानीय बाज़ार डेटा नहीं जुड़ा है।",
+          "कर्ज गणना Python नियमांवर आधारित आहे. या प्रोटोटाइपमध्ये थेट स्थानिक डेटा जोडलेला नाही.",
+          "લોન ગણતરી Python નિયમોનો ઉપયોગ કરે છે. આ પ્રોટોટાઇપમાં લાઇવ સ્થાનિક ડેટા જોડાયેલ નથી.",
+        ],
+        ft_disc: [
+          "Important disclaimer",
+          "महत्वपूर्ण सूचना",
+          "महत्वाची सूचना",
+          "મહત્વપૂર્ણ અસ્વીકરણ",
+        ],
+        ft_disc_d: [
+          "All results are indicative estimates for planning and demonstration only. Verify local demand, supplier prices, subsidies, and official scheme eligibility before taking financial commitments.",
+          "सभी परिणाम केवल योजना और प्रदर्शन के लिए अनुमानित हैं।",
+          "सर्व निकाल केवळ नियोजन आणि सादरीकरणासाठी अंदाजित आहेत.",
+          "બધા પરિણામો ફક્ત આયોજન અને પ્રદર્શન માટે અંદાજિત છે.",
+        ],
+      };
+
+      const LANGS = ["en", "hi", "mr", "gu"];
+      let lang = "en";
+      let lastData = null;
+
+      const $ = (id) => document.getElementById(id);
+      const t = (k) => (T[k] ? T[k][LANGS.indexOf(lang)] : k);
+      const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+
+      function applyLabels() {
+        document.querySelectorAll("[data-i]").forEach((el) => {
+          if (T[el.dataset.i]) el.textContent = t(el.dataset.i);
+        });
+        document.documentElement.lang = lang;
+      }
+
+      function renderBusinessCards() {
+        const grid = $("biz-grid");
+        const sel = $("category");
+        sel.innerHTML = CATEGORIES.map(
+          (c) => `<option value="${esc(c.id)}">${esc(c.id)}</option>`,
+        ).join("");
+        grid.innerHTML = CATEGORIES.map(
+          (c, idx) => `
+        <button type="button" class="biz-card" data-cat="${esc(c.id)}" aria-pressed="${idx === 0 ? "true" : "false"}">
+          <span class="biz-check">✓</span>
+          <span class="biz-icon" aria-hidden="true">${c.icon}</span>
+          <span class="biz-name">${esc(c.id)}</span>
+          <span class="biz-desc">${esc(c.desc)}</span>
+        </button>
+      `,
+        ).join("");
+        updateBizHint(CATEGORIES[0].id);
+
+        grid.querySelectorAll(".biz-card").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectCategory(btn.dataset.cat);
+            $("assessment").scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          });
+        });
+        sel.addEventListener("change", () => selectCategory(sel.value));
+      }
+
+      function selectCategory(cat) {
+        $("category").value = cat;
+        $("biz-grid")
+          .querySelectorAll(".biz-card")
+          .forEach((b) => {
+            b.setAttribute(
+              "aria-pressed",
+              b.dataset.cat === cat ? "true" : "false",
+            );
+          });
+        updateBizHint(cat);
+      }
+
+      function updateBizHint(cat) {
+        const found = CATEGORIES.find((c) => c.id === cat);
+        if (found) {
+          $("biz-hint").textContent = found.hint;
+          $("idea").placeholder = found.hint;
+        }
+      }
+
+      $("menu-btn").addEventListener("click", () => {
+        const nav = $("nav-links");
+        const open = nav.classList.toggle("open");
+        $("menu-btn").setAttribute("aria-expanded", String(open));
+      });
+
+      $("nav-links")
+        .querySelectorAll("a")
+        .forEach((a) => {
+          a.addEventListener("click", () => {
+            $("nav-links").classList.remove("open");
+            $("menu-btn").setAttribute("aria-expanded", "false");
+          });
+        });
+
+      $("lang").addEventListener("change", (e) => {
+        lang = e.target.value;
+        applyLabels();
+        if (lastData) runAnalysis(false);
+      });
+
+      $("btn-demo").addEventListener("click", () => {
+        $("village").value = "Sample Village";
+        $("block").value = "Sample Taluka";
+        $("district").value = "Vadodara";
+        $("state").value = "Gujarat";
+        $("margin").value = "100000";
+        selectCategory("Dairy farming");
+        $("idea").value = "Milk collection and direct delivery";
+        clearErrors();
+      });
+
+      function clearErrors() {
+        ["village", "district", "state", "margin"].forEach((id) => {
+          $(id).classList.remove("invalid");
+          $("err-" + id).textContent = "";
+        });
+        $("form-error").textContent = "";
+      }
+
+      function validateForm() {
+        clearErrors();
+        let ok = true;
+        ["village", "district", "state"].forEach((id) => {
+          if (!$(id).value.trim()) {
+            $(id).classList.add("invalid");
+            $("err-" + id).textContent = `Please enter a valid ${id}.`;
+            ok = false;
+          }
+        });
+        const m = Number($("margin").value);
+        if (!Number.isFinite(m) || m < 1000) {
+          $("margin").classList.add("invalid");
+          $("err-margin").textContent = "Margin money must be at least ₹1,000.";
+          ok = false;
+        }
+        return ok;
+      }
+
+      async function runAnalysis(scroll = true) {
+        if (!validateForm()) return;
+        const btn = $("btn-submit");
+        const aiBtn = $("btn-refresh-ai");
+        btn.disabled = true;
+        aiBtn.disabled = true;
+        btn.textContent = "Calculating…";
+        $("form-error").textContent = "";
+
+        const payload = {
+          village: $("village").value.trim(),
+          block: $("block").value.trim(),
+          district: $("district").value.trim(),
+          state: $("state").value.trim(),
+          margin: Number($("margin").value),
+          category: $("category").value,
+          idea: $("idea").value.trim(),
+        mor_interest: $("mor-mode").value,
+          lang,
+        };
+
+        try {
+          const res = await fetch("/api/analyze", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            $("form-error").textContent =
+              data.error || "Could not process request.";
+            return;
+          }
+          lastData = data;
+          renderResults(data, payload);
+        document.dispatchEvent(new Event("finance-ready"));
+          if (scroll)
+            $("results-wrap").scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+        } catch (err) {
+          $("form-error").textContent =
+            "Server not reachable. Make sure app.py is running.";
+        } finally {
+          btn.disabled = false;
+          aiBtn.disabled = false;
+          btn.textContent = t("btn_calc");
+        }
+      }
+
+      $("assess-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        runAnalysis(true);
+      });
+      $("btn-refresh-ai").addEventListener("click", () => runAnalysis(false));
+
+      function renderResults(d, payload) {
+        $("results-wrap").style.display = "block";
+        $("res-context").textContent =
+          `${payload.category} — ${payload.village}, ${payload.district}, ${payload.state}`;
+        $("notice-box").innerHTML = d.notice
+          ? `<div class="notice">${esc(d.notice)}</div>`
+          : "";
+
+        const f = d.finance;
+        if (!f || !f.ok) {
+          $("kpi-grid").innerHTML = "";
+          $("schedule-body").innerHTML = "";
+          $("calc-explanation").innerHTML =
+            `<p>${esc(f ? f.message : "Outside scheme limits.")}</p>`;
+          $("gem-body").innerHTML = "";
+          return;
+        }
+
+        const kpi = (label, val, sub = "", cls = "") => `
+        <div class="kpi ${cls}">
+          <div class="kpi-label">${esc(label)}</div>
+          <div class="kpi-value">${esc(val)}</div>
+          ${sub ? `<div class="kpi-sub">${esc(sub)}</div>` : ""}
+        </div>`;
+
+        $("kpi-grid").innerHTML = [
+          kpi(
+            "Estimated quarterly instalment",
+            inr(f.instalment),
+            `${f.rate}% p.a. · ${f.tenure_years} yrs`,
+            "highlight",
+          ),
+          kpi(
+            "Total project cost",
+            inr(f.project_cost),
+            "Margin × 10 (10% rule)",
+          ),
+          kpi(
+            "Estimated loan, if eligible",
+            inr(f.loan),
+            f.cap_applied
+              ? `Capped (max 90% was ${inr(f.max_loan)})`
+              : "90% of project cost",
+          ),
+          kpi(
+            "Your contribution",
+            inr(f.your_contribution),
+            "Margin + any cap gap",
+          ),
+          kpi("Scheme", f.scheme, `Moratorium: ${f.moratorium_months} months`),
+          kpi(
+            "Total interest",
+            inr(f.total_interest),
+            `Total repayment: ${inr(f.total_repayment)}`,
+          ),
+        ].join("");
+
+        $("calc-explanation").innerHTML = `
+        <ul>
+          <li><strong>Project cost:</strong> Margin (${inr(f.margin)}) × 10 = ${inr(f.project_cost)}.</li>
+          <li><strong>Loan limit:</strong> 90% of project cost = ${inr(f.max_loan)}, capped by ${esc(f.scheme)}.</li>
+          <li><strong>Instalment method:</strong> Quarterly reducing balance over ${f.tenure_years * 4 - f.moratorium_months / 3} repayment quarters after a ${f.moratorium_months}-month moratorium.</li>
+          ${(f.assumptions || []).map((a) => `<li>${esc(a)}</li>`).join("")}
+        </ul>`;
+
+        $("schedule-body").innerHTML = (f.schedule || [])
+          .map(
+            (r) => `
+        <tr class="${r.phase === "moratorium" ? "mor-row" : ""}">
+          <td>Q${r.q}</td>
+          <td>${esc(r.phase)}</td>
+          <td>${inr(r.principal)}</td>
+          <td>${inr(r.interest)}</td>
+          <td><strong>${inr(r.payment)}</strong></td>
+          <td>${inr(r.closing)}</td>
+        </tr>
+      `,
+          )
+          .join("");
+
+        const badge = $("gem-source-badge");
+        if (d.source === "demo") {
+          badge.textContent = "SAMPLE DATA";
+          badge.className = "badge badge-sample";
+        } else {
+          badge.textContent = "AI suggestions";
+          badge.className = "badge badge-ai";
+        }
+
+        const r = d.report;
+        if (!r) {
+          $("gem-body").innerHTML =
+            `<p style="color: var(--text-muted);">No AI suggestions available for this estimate.</p>`;
+          return;
+        }
+
+        const ul = (arr) =>
+          `<ul>${(arr || []).map((x) => `<li>${esc(typeof x === "object" ? Object.values(x).join(" — ") : x)}</li>`).join("")}</ul>`;
+        const sw = r.swot || {};
+
+        $("gem-body").innerHTML = `
+        <div class="score-box">
+          <span class="score-num">${esc(r.feasibility_score)}</span>
+          <span style="font-size: 16px; color: var(--text-muted); font-weight: 600;">/ 100 feasibility estimate</span>
+        </div>
+        <p style="margin: 0 0 6px; font-size: 15.5px;">${esc(r.summary)}</p>
+        <p style="margin: 0; font-size: 13.5px; color: var(--text-muted);">${esc(r.score_reason)}</p>
+
+        <div class="advice-grid">
+          <div class="sub-card"><h3>Market reach</h3>${ul(r.market_reach?.customer_groups)}${ul(r.market_reach?.distribution_channels)}<p style="font-size:12.5px;color:var(--text-muted);margin:6px 0 0;">${esc(r.market_reach?.reach_note || "")}</p></div>
+          <div class="sub-card"><h3>Opportunities</h3>${ul(r.opportunities)}</div>
+          <div class="sub-card"><h3>Competition</h3><p style="margin:0 0 6px;font-weight:600;font-size:13.5px;">${esc(r.competition?.density || "")}</p>${ul(r.competition?.notes)}${ul(r.competition?.how_to_differentiate)}</div>
+          <div class="sub-card"><h3>Key risks</h3>${ul(r.risks)}</div>
+          <div class="sub-card"><h3>Startup costs (sample split)</h3>${ul((r.startup_costs || []).map((c) => `${c.item}: ${inr(c.amount_inr)}`))}</div>
+          <div class="sub-card"><h3>30–60–90 day action plan</h3>${(r.action_plan || []).map((p) => `<div style="margin-bottom:8px;"><strong style="font-size:13px;">${esc(p.period)}</strong>${ul(p.steps)}</div>`).join("")}</div>
+        </div>
+
+        <div class="sub-card" style="margin-top: 14px;">
+          <h3>SWOT snapshot</h3>
+          <div class="swot-grid">
+            <div><strong style="font-size:13px;">Strengths</strong>${ul(sw.strengths)}</div>
+            <div><strong style="font-size:13px;">Weaknesses</strong>${ul(sw.weaknesses)}</div>
+            <div><strong style="font-size:13px;">Opportunities</strong>${ul(sw.opportunities)}</div>
+            <div><strong style="font-size:13px;">Threats</strong>${ul(sw.threats)}</div>
+          </div>
+        </div>
+      `;
+      }
+
+      renderBusinessCards();
+      applyLabels();
+    </script>
+  </body>
+</html>
