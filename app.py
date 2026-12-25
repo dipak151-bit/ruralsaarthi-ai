@@ -176,10 +176,7 @@ def api_analyze():
                "BAD_KEY_OR_MODEL": "Gemini rejected the key or model name: showing SAMPLE analysis.",
                "NETWORK": "Could not reach Gemini: showing SAMPLE analysis."}.get(str(e), "Gemini gave an unusable answer: showing SAMPLE analysis.")
         report, source, notice = demo_report(d, fin), "demo", msg
-    with sqlite3.connect(DB) as db:
-        db.execute("CREATE TABLE IF NOT EXISTS reports(id INTEGER PRIMARY KEY, input TEXT, finance TEXT, report TEXT, source TEXT, created DEFAULT CURRENT_TIMESTAMP)")
-        db.execute("INSERT INTO reports(input,finance,report,source) VALUES(?,?,?,?)",
-                   (json.dumps(d), json.dumps(fin), json.dumps(report), source))
+   
     return jsonify(finance=fin, report=report, source=source, notice=notice)
 
 if __name__ == "__main__":
